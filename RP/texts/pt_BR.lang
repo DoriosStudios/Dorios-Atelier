@@ -1117,7 +1117,6 @@ ui.dorios_atelier.paint.color.wine=Vinho
 ui.dorios_atelier.paint.color.yellow=Amarela
 ui.dorios_atelier.paint.loaded=Cor de tinta carregada.
 ui.dorios_atelier.paint.loaded_color=§7Tinta: §r%1
-ui.dorios_atelier.paint.matching_bucket=Segure na segunda mão um balde com a cor carregada na ferramenta.
 ui.dorios_atelier.paint.need_bucket=Segure um balde de tinta cheio na segunda mão para carregar a ferramenta.
 ui.dorios_atelier.paint.need_dip=Use a ferramenta com um balde de tinta cheio na segunda mão para carregar uma cor.
 ui.dorios_atelier.paint.need_tool=Segure um pincel ou rolo de tinta na mão principal e coloque o balde na segunda mão.

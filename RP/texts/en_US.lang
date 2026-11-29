@@ -1117,7 +1117,6 @@ ui.dorios_atelier.paint.color.wine=Wine
 ui.dorios_atelier.paint.color.yellow=Yellow
 ui.dorios_atelier.paint.loaded=Paint color loaded.
 ui.dorios_atelier.paint.loaded_color=§7Paint: §r%1
-ui.dorios_atelier.paint.matching_bucket=Hold a paint bucket matching the loaded color in your offhand.
 ui.dorios_atelier.paint.need_bucket=Hold a filled paint bucket in your offhand to load this tool.
 ui.dorios_atelier.paint.need_dip=Use this tool with a filled paint bucket in your offhand to load a color.
 ui.dorios_atelier.paint.need_tool=Hold a paintbrush or paint roller in your main hand and place the paint bucket in your offhand.

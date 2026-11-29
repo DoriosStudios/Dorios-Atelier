@@ -20,9 +20,15 @@ function heldTool(player, eventStack) {
 }
 
 function dip(player, held) {
-  const bucket = player.getComponent('minecraft:equippable')?.getEquipment(EquipmentSlot.Offhand);
+  const equipment = player.getComponent('minecraft:equippable');
+  const bucket = equipment?.getEquipment(EquipmentSlot.Offhand);
+  const durability = bucket?.getComponent('minecraft:durability');
   const color = bucketColor(bucket);
-  if (!PAINT_COLORS[color]) { message(player, 'need_bucket'); return; }
+  if (!PAINT_COLORS[color] || !durability || durability.damage >= durability.maxDurability) {
+    message(player, 'need_bucket');
+    return;
+  }
+  const changedColor = held.stack.getDynamicProperty(COLOR_PROPERTY) !== color;
   const dyeable = held.stack.getComponent('minecraft:dyeable');
   if (dyeable) dyeable.color = PAINT_COLORS[color];
   held.stack.setDynamicProperty(COLOR_PROPERTY, color);
@@ -30,6 +36,11 @@ function dip(player, held) {
     rawtext: [{translate: `ui.dorios_atelier.paint.color.${color}`}],
   }}]);
   held.inventory.setItem(held.slot, held.stack);
+  if (changedColor && player.getGameMode() !== GameMode.Creative) {
+    durability.damage++;
+    equipment.setEquipment(EquipmentSlot.Offhand, durability.damage >= durability.maxDurability
+      ? new ItemStack(EMPTY_BUCKET) : bucket);
+  }
   player.playSound('cauldron.fillwater', {volume: 0.8});
   message(player, 'loaded');
 }
@@ -74,7 +85,7 @@ function usePaintTool(event) {
   recentUses.set(player.id, {slot: held.slot, item: held.stack.typeId, tick: system.currentTick});
   if (wash) { clean(player, held); return; }
   if (!loaded || !block) { dip(player, held); return; }
-  paint(event);
+  paint(player, held, block, event.blockFace);
 }
 
 function usePaintBucket(event) {
@@ -123,22 +134,13 @@ function faceIsCovered(block, normal, eye) {
   return location.x !== x || location.y !== y || location.z !== z;
 }
 
-function paint({source: player, itemStack, block, blockFace}) {
-  if (player?.typeId !== 'minecraft:player' || !block || !itemStack) return;
+function paint(player, held, block, blockFace) {
   const mode = player.getGameMode();
   if (mode === GameMode.Adventure || mode === GameMode.Spectator) return;
-  const held = heldTool(player, itemStack);
-  if (!held) return;
   const color = held.stack.getDynamicProperty(COLOR_PROPERTY);
-  if (!PAINT_COLORS[color]) { message(player, 'need_dip'); return; }
-  const equipment = player.getComponent('minecraft:equippable');
-  const bucket = equipment?.getEquipment(EquipmentSlot.Offhand);
-  if (bucketColor(bucket) !== color) { message(player, 'matching_bucket'); return; }
-  const bucketDurability = bucket.getComponent('minecraft:durability');
   const toolDurability = held.stack.getComponent('minecraft:durability');
-  if (!bucketDurability || !toolDurability) return;
-  if (bucketDurability.damage >= bucketDurability.maxDurability || toolDurability.damage >= toolDurability.maxDurability) return;
-  const roller = itemStack.typeId.endsWith('_paint_roller');
+  if (!toolDurability || toolDurability.damage >= toolDurability.maxDurability) return;
+  const roller = held.stack.typeId.endsWith('_paint_roller');
   const normal = PAINT_FACE_NORMALS[blockFace];
   if (!normal) return;
   const origin = block.location;
@@ -170,11 +172,8 @@ function paint({source: player, itemStack, block, blockFace}) {
   }
   if (!painted) { message(player, 'no_change'); return; }
   if (mode !== GameMode.Creative) {
-    // Both tools and the bucket spend ONE use, including a complete 3x3 stroke.
-    bucketDurability.damage++;
+    // A complete roller stroke also costs one use of the tool.
     toolDurability.damage++;
-    equipment.setEquipment(EquipmentSlot.Offhand, bucketDurability.damage >= bucketDurability.maxDurability
-      ? new ItemStack(EMPTY_BUCKET) : bucket);
     const broken = toolDurability.damage >= toolDurability.maxDurability;
     held.inventory.setItem(held.slot, broken ? undefined : held.stack);
     if (broken) player.playSound('random.break');

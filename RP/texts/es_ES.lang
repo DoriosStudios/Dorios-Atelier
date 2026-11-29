@@ -1117,7 +1117,6 @@ ui.dorios_atelier.paint.color.wine=Vino
 ui.dorios_atelier.paint.color.yellow=Amarilla
 ui.dorios_atelier.paint.loaded=Color de pintura cargado.
 ui.dorios_atelier.paint.loaded_color=§7Pintura: §r%1
-ui.dorios_atelier.paint.matching_bucket=Sostén en la mano secundaria un cubo del color cargado en la herramienta.
 ui.dorios_atelier.paint.need_bucket=Sostén un cubo de pintura lleno en la mano secundaria para cargar la herramienta.
 ui.dorios_atelier.paint.need_dip=Usa la herramienta con un cubo de pintura lleno en la mano secundaria para cargar un color.
 ui.dorios_atelier.paint.need_tool=Sostén un pincel o rodillo de pintura en la mano principal y coloca el cubo en la mano secundaria.
