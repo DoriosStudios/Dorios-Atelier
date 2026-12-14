@@ -8,7 +8,7 @@
             "furnace",
             "blast_furnace"
         ],
-        "input": "minecraft:calcite",
+        "input": "dorios_atelier:polished_calcite",
         "output": "dorios_atelier:smooth_calcite",
         "cookingtime": 200,
         "experience": 0.1

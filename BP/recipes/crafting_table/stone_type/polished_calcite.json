@@ -9,7 +9,7 @@
         ],
         "ingredients": [
             {
-                "item": "minecraft:calcite",
+                "item": "minecraft:polished_calcite",
                 "count": 4
             }
         ],
@@ -19,7 +19,7 @@
         },
         "unlock": [
             {
-                "item": "minecraft:calcite"
+                "item": "minecraft:polished_calcite"
             }
         ]
     }

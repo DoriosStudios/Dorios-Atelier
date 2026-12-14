@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "dorios_atelier:sc_calcite_bricks_from_vanilla"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:polished_calcite_bricks"
+      }
+    ],
+    "result": {
+      "item": "dorios_atelier:calcite_bricks",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:polished_calcite_bricks"
+      }
+    ]
+  }
+}

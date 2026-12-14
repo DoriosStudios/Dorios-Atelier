@@ -31,6 +31,10 @@ const BASE_CYCLES = [
   ],
   [
     // Calcite
+    "minecraft:calcite",
+    "minecraft:polished_calcite",
+    "minecraft:polished_calcite_bricks",
+    "minecraft:calcite_pillar",
     "dorios_atelier:polished_calcite",
     "dorios_atelier:calcite_bricks",
     "dorios_atelier:calcite_tiles",

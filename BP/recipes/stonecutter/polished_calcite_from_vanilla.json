@@ -1,0 +1,25 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "dorios_atelier:sc_polished_calcite_from_vanilla"
+    },
+    "tags": [
+      "stonecutter"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:polished_calcite"
+      }
+    ],
+    "result": {
+      "item": "dorios_atelier:polished_calcite",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:polished_calcite"
+      }
+    ]
+  }
+}
