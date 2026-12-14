@@ -387,6 +387,14 @@ function spanishBlockLanguage(regional) {
 
 function semanticBlock(identifier, locale) {
   const language = BLOCK_LANGUAGES[locale];
+  const displayName = BLOCK_DISPLAY_NAMES[identifier]?.[locale];
+  if (displayName) return {text: displayName, gender: 'f', plural: false};
+  if (['calcite_bricks', 'calcite_tiles', 'chiseled_calcite', 'smooth_calcite'].includes(identifier)) {
+    const base = semanticBlock('polished_calcite', locale);
+    if (identifier === 'calcite_bricks') return language.bricks(base, 'polished_calcite');
+    if (identifier === 'calcite_tiles') return language.tiles(base, 'polished_calcite');
+    return language.modified(language.modifiers[identifier === 'chiseled_calcite' ? 'chiseled' : 'smooth'], base);
+  }
   const wool = identifier.match(/^(.+)_(wool|carpet)$/);
   if (wool) {
     const color = concreteColors.colors.find(entry => entry.id === wool[1]);
@@ -429,6 +437,11 @@ function semanticBlock(identifier, locale) {
   if (material) return { text: material, gender: language.genders?.[identifier] ?? "m", plural: false };
   throw new Error(`No ${locale} block translation rule for ${identifier}.`);
 }
+
+const BLOCK_DISPLAY_NAMES = {
+  calcite: {en_US: "Rough Calcite", pt_BR: "Calcita Bruta", pt_PT: "Calcite Bruta", es_ES: "Calcita Bruta", es_MX: "Calcita Bruta"},
+  polished_calcite: {"en_US": "Honed Calcite", "pt_BR": "Calcita Lapidada", "pt_PT": "Calcite Lapidada", "es_ES": "Calcita Labrada", "es_MX": "Calcita Labrada"},
+};
 
 export function blockName(identifier, locale) {
   if (identifier.endsWith("_glass")) return glassBlockName(identifier, locale);
