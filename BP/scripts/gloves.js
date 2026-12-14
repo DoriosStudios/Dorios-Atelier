@@ -39,7 +39,14 @@ const GLOVE_MAX_DISTANCE = new Map([
 ])
 
 const GLOVE_PLACE_SOUND = 'item.armor.equip_leather'
-const GLOVE_USE_ANIMATION = 'animation.player.first_person.attack_rotation_item'
+const GLOVE_USE_ANIMATION = 'animation.dorios_atelier.glove.punch'
+const GLOVE_PUNCH_OPTIONS = {
+	controller: 'controller.animation.dorios_atelier.glove_punch',
+	nextState: 'none',
+	blendOutTime: 0,
+	stopExpression: 'query.any_animation_finished'
+}
+let reportedPunchError = false
 
 const getEquipment = (player, slot) => {
 	const equippable = player.getComponent?.('minecraft:equippable')
@@ -262,7 +269,9 @@ const handleGlovePlacement = event => {
 	if (!offset) return false
 
 	const distance = distanceBetween(player.location, hit.block.location)
-	if (distance < MIN_RANGE || distance > maxDistance) return false
+	// The raycast already limits reach from the camera to the hit face.
+	// The far corner of the hit block can be outside that range.
+	if (distance < MIN_RANGE) return false
 
 	// Passable blocks and liquids are the actual destination; solid blocks place
 	// against the selected face. The raycast guarantees the nearest liquid wins.
@@ -294,13 +303,20 @@ const handleGlovePlacement = event => {
 
 	try {
 		placementBlock.setPermutation(permutation)
+		// Only charge the player and play feedback for a confirmed placement.
+		if (hit.block.dimension.getBlock(targetPos)?.typeId !== permutation.type.id) return false
 	} catch {
 		return false
 	}
 
 	try {
-		player.playAnimation?.(GLOVE_USE_ANIMATION)
-	} catch {}
+		player.playAnimation(GLOVE_USE_ANIMATION, GLOVE_PUNCH_OPTIONS)
+	} catch (error) {
+		if (!reportedPunchError) {
+			console.warn(`[Atelier] Failed to play ${GLOVE_USE_ANIMATION}: ${error}`)
+			reportedPunchError = true
+		}
+	}
 
 	try {
 		const location = { x: targetPos.x + 0.5, y: targetPos.y + 0.5, z: targetPos.z + 0.5 }

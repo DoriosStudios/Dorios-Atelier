@@ -1,6 +1,25 @@
 {
 	"format_version": "1.8.0",
 	"animations": {
+		"animation.dorios_atelier.glove.punch": {
+			"loop": false,
+			"animation_length": 1,
+			"anim_time_update": "q.anim_time + q.delta_time / (q.base_swing_duration > 0.0 ? q.base_swing_duration : 0.3)",
+			"bones": {
+				"rightarm": {
+					"position": [
+						"t.s = math.sin(math.sin(q.anim_time * 180) * q.anim_time * 112); return v.is_first_person ? -math.min(7, 15.5 * t.s) * t.s : 0;",
+						"t.f = math.sin(q.anim_time * 180); return v.is_first_person ? 7.5 * math.sin(t.f * math.pow(1 - q.anim_time, 2) * 200) - 15 * t.f * q.anim_time : 0;",
+						"v.is_first_person ? 1.75 * math.sin(math.sin(q.anim_time * 180) * q.anim_time * 120) : 0"
+					],
+					"rotation": [
+						"t.s = math.sin(q.anim_time * 180); return v.is_first_person ? -60 * math.sin(t.s * math.pow(1 - q.anim_time, 2) * 280) : -30 * (1.2 * math.sin((1 - math.pow(1 - q.anim_time, 4)) * 180) + t.s);",
+						"t.turn = math.sin((1 - math.pow(1 - q.anim_time, 4)) * 180); return v.is_first_person ? 40 * math.sin(math.sin(q.anim_time * 180) * math.pow(1 - q.anim_time, 2) * 280) : 60 * t.turn;",
+						"v.is_first_person ? 20 * math.sin(math.sin(q.anim_time * 180) * math.pow(1 - q.anim_time, 2) * 280) : 0"
+					]
+				}
+			}
+		},
 		"animation.utilitycraft.gloves.invisible": {
 			"loop": true,
 			"bones": {
