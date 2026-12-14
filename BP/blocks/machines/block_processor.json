@@ -1,0 +1,46 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:block": {
+    "description": {
+      "identifier": "dorios_atelier:block_processor",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "block.dorios_atelier:block_processor.name",
+      "minecraft:block_entity": {
+        "container": {
+          "slot_count": 46,
+          "title": "block.dorios_atelier:block_processor.name"
+        }
+      },
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "polished_deepslate",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "stonecutter_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "polished_deepslate",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:map_color": "#57565B",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 3.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "dorios_atelier:block_processor": {},
+      "minecraft:movable": {
+        "movement_type": "immovable"
+      }
+    }
+  }
+}

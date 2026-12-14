@@ -1,0 +1,12 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "dorios_atelier:processor_control_next"
+    },
+    "components": {
+      "minecraft:icon": "dorios_atelier_processor_control_next",
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

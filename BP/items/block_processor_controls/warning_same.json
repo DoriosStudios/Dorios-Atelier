@@ -1,0 +1,15 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "dorios_atelier:processor_control_warning_same"
+    },
+    "components": {
+      "minecraft:icon": "dorios_atelier_processor_control_warning_same",
+      "minecraft:max_stack_size": 64,
+      "minecraft:display_name": {
+        "value": "ui.dorios_atelier.block_processor.warning.same"
+      }
+    }
+  }
+}

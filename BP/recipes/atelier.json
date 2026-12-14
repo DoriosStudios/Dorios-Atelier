@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "dorios_atelier:atelier"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "ABA",
+      "CCC",
+      "AAA"
+    ],
+    "key": {
+      "A": {
+        "item": "minecraft:polished_deepslate"
+      },
+      "B": {
+        "item": "minecraft:iron_ingot"
+      },
+      "C": {
+        "item": "minecraft:oak_planks"
+      }
+    },
+    "result": {
+      "item": "dorios_atelier:block_processor",
+      "count": 1
+    }
+  }
+}

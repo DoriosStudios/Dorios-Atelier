@@ -102,6 +102,10 @@ export async function createCatalogSource() {
     const item = document['minecraft:item'];
     const id = (block ?? item)?.description?.identifier;
     if (!id) continue;
+    if (file.startsWith('BP/blocks/machines/')) {
+      records.push({id, file, kind: 'support'});
+      continue;
+    }
     if (item) {
       const folder = file.split('/')[2];
       const tool = folder === 'gloves' ? 'gloves' : folder;

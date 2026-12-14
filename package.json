@@ -35,10 +35,13 @@
     "content:wool": "node tools/generate-wool.mjs",
     "content:wool:apply": "node tools/generate-wool.mjs --write && node tools/generate-variant-recipes.mjs --write && node tools/generate-painting.mjs --write",
     "content:wool:check": "node tools/generate-wool.mjs --check",
-    "builder:prepare": "node tools/build-custom-package.mjs"
+    "builder:prepare": "node tools/build-custom-package.mjs",
+    "build:stonecutter": "node tools/build-package-modes.mjs stonecutter",
+    "build:processor": "node tools/build-package-modes.mjs processor",
+    "recipes:duplicates": "node tools/audit-recipe-duplicates.mjs"
   },
   "dependencies": {
-    "@minecraft/server": "^2.9.0",
+    "@minecraft/server": "2.11.0",
     "@octokit/rest": "^22.0.1",
     "minecraft": "^0.0.2"
   },

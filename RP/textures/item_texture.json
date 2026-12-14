@@ -358,6 +358,72 @@
     },
     "dorios_atelier_netherite_paint_roller_dyed": {
       "textures": "textures/items/painting/layers/netherite_paint_roller_dyed"
+    },
+    "dorios_atelier_processor_control_batch": {
+      "textures": "textures/ui/atelier_processor/batch"
+    },
+    "dorios_atelier_processor_control_back": {
+      "textures": "textures/ui/arrow_l_default"
+    },
+    "dorios_atelier_processor_control_next": {
+      "textures": "textures/ui/arrow_r_default"
+    },
+    "dorios_atelier_processor_control_empty": {
+      "textures": "textures/ui/atelier_processor/transparent"
+    },
+    "dorios_atelier_processor_control_warning_insert_block": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_same": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_materials": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_batch": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_outputs": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_unsupported_1": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_unsupported_2": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_unsupported_3": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_unsupported_4": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_modified_1": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_modified_2": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_modified_3": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_modified_4": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_mixed_1": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_mixed_2": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_mixed_3": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_warning_mixed_4": {
+      "textures": "textures/ui/WarningGlyph_small"
+    },
+    "dorios_atelier_processor_control_batch_selector": {
+      "textures": "textures/ui/atelier_processor/batch"
     }
   }
 }
